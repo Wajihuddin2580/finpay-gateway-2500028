@@ -1,7 +1,6 @@
-﻿{
+{
   "service": "finpay-gateway-2500028",
   "endpoint": "/api/v1/pay",
   "timeout": 5000,
-  "aws_access_key_id": "AKIAIOSFODNN7EXAMPLE",
-  "password": "SuperSecretPassword123!"
+  "auth_secret": "${AUTH_SECRET}"
 }
