@@ -29,7 +29,12 @@ pipeline {
         stage('SonarQube Security Scan') {
             steps {
                 sh '''
-                  sonar-scanner \
+                  if [ ! -d /tmp/sonar-scanner ]; then
+                    curl -sSL -o /tmp/sonar-scanner.zip https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-6.2.1.4610-linux-x64.zip
+                    unzip -q /tmp/sonar-scanner.zip -d /tmp
+                    mv /tmp/sonar-scanner-6.2.1.4610-linux-x64 /tmp/sonar-scanner
+                  fi
+                  /tmp/sonar-scanner/bin/sonar-scanner \
                     -Dsonar.projectKey=${PROJECT_KEY} \
                     -Dsonar.sources=. \
                     -Dsonar.host.url=${SONAR_HOST} \
@@ -41,7 +46,7 @@ pipeline {
         stage('Quality Gate Enforcement') {
             steps {
                 script {
-                    sleep 5
+                    sleep 10
                     def response = sh(
                         script: "curl -s -u ${SONAR_TOKEN}: '${SONAR_HOST}/api/qualitygates/project_status?projectKey=${PROJECT_KEY}'",
                         returnStdout: true
