@@ -2,5 +2,5 @@
   "service": "finpay-gateway-2500028",
   "endpoint": "/api/v1/pay",
   "timeout": 3000,
-  "auth_secret": "default-none"
+  "auth_secret": "mock-secret-key-2500028"
 }
