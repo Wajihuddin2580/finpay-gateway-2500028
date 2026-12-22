@@ -1,6 +1,6 @@
 ﻿{
   "service": "finpay-gateway-2500028",
   "endpoint": "/api/v1/pay",
-  "timeout": 3000,
-  "auth_secret": "default-none"
+  "timeout": 5000,
+  "auth_secret": "prod-timeout-update"
 }
