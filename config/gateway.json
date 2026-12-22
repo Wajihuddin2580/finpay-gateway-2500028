@@ -2,5 +2,6 @@
   "service": "finpay-gateway-2500028",
   "endpoint": "/api/v1/pay",
   "timeout": 5000,
-  "auth_secret": "mock-secret-key-2500028"
+  "aws_access_key_id": "AKIAIOSFODNN7EXAMPLE",
+  "password": "SuperSecretPassword123!"
 }
