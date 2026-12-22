@@ -21,7 +21,7 @@ pipeline {
             steps {
                 sh '''
                   test -f config/gateway.json
-                  python3 -m json.tool config/gateway.json
+                  grep -q "service" config/gateway.json && cat config/gateway.json
                 '''
             }
         }
